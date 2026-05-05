@@ -1,0 +1,11 @@
+{
+  "title": "Hospital Resource Management",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    { "type": "stat", "title": "Active Beds", "targets": [{ "expr": "active_beds_total" }], "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 } },
+    { "type": "stat", "title": "Occupied Beds", "targets": [{ "expr": "occupied_beds_total" }], "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 } },
+    { "type": "stat", "title": "Alerts Fired", "targets": [{ "expr": "alerts_fired_total" }], "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 } },
+    { "type": "timeseries", "title": "API Latency p95", "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(api_request_duration_seconds_bucket[5m])) by (le))" }], "gridPos": { "x": 0, "y": 4, "w": 18, "h": 8 } }
+  ]
+}
